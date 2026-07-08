@@ -56,8 +56,6 @@
   /* na modrém pozadí by modrý výběr nebyl vidět */
   .discipline--accent ::selection,
   .discipline--accent::selection,
-  .fact--accent ::selection,
-  .fact--accent::selection,
   .step--accent .step-num::selection {
     background: var(--navy);
   }
@@ -146,31 +144,42 @@
   .hero-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 40px;
+    margin-top: 48px;
   }
   .fact {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 40px;
+    border-left: 1px solid rgba(255,255,255,.18);
+  }
+  .fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fact-label {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.16);
-    padding: 12px 20px;
-    border-radius: 14px;
-    font-weight: 700;
-    font-size: 17px;
-    letter-spacing: .02em;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
   }
-  .fact--accent {
-    background: var(--blue);
-    border-color: var(--blue);
-  }
-  .fact .diamond {
-    width: 9px; height: 9px;
+  .fact-label::before {
+    content: "";
+    width: 7px; height: 7px;
     background: var(--blue);
     border-radius: 2px;
     transform: rotate(45deg);
     flex: none;
+  }
+  .fact-value {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    color: #fff;
   }
 
   /* ---------- PHOTO BAND ---------- */
@@ -372,6 +381,10 @@
       margin-bottom: 2px;
     }
   }
+  @media (max-width: 780px) {
+    .hero-facts { flex-direction: column; gap: 22px; }
+    .fact { padding: 0; border-left: 0; }
+  }
   @media (max-width: 600px) {
     .step { grid-template-columns: 44px 1fr; gap: 16px; }
     .step-num { width: 38px; height: 38px; font-size: 18px; }
@@ -387,9 +400,18 @@
     <h1>Beskydský<br>triatlon</h1>
     <p>Jeden závod, tři disciplíny. Skoč do vody, šlápni do pedálů a doběhni do cíle v srdci Beskyd.</p>
     <div class="hero-facts">
-      <div class="fact"><span class="diamond"></span>30. srpna 2026</div>
-      <div class="fact"><span aria-hidden="true">📍</span>Frýdek-Místek</div>
-      <div class="fact fact--accent">Registrace od 8:45</div>
+      <div class="fact">
+        <span class="fact-label">Datum</span>
+        <span class="fact-value">30. srpna 2026</span>
+      </div>
+      <div class="fact">
+        <span class="fact-label">Místo</span>
+        <span class="fact-value">Frýdek-Místek</span>
+      </div>
+      <div class="fact">
+        <span class="fact-label">Registrace</span>
+        <span class="fact-value">od 8:45</span>
+      </div>
     </div>
   </div>
 </header>
