@@ -49,6 +49,19 @@
 
   * { box-sizing: border-box; }
 
+  ::selection {
+    background: var(--blue);
+    color: #fff;
+  }
+  /* na modrém pozadí by modrý výběr nebyl vidět */
+  .discipline--accent ::selection,
+  .discipline--accent::selection,
+  .fact--accent ::selection,
+  .fact--accent::selection,
+  .step--accent .step-num::selection {
+    background: var(--navy);
+  }
+
   body {
     margin: 0;
     background: var(--bg);
